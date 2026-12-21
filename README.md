@@ -1,14 +1,22 @@
 # Melko Kubernetes (`melko-k8s`)
 
+[![Validate Kubernetes Manifests](https://github.com/melko-energie-internship/melko-k8s/actions/workflows/validate.yml/badge.svg)](https://github.com/melko-energie-internship/melko-k8s/actions/workflows/validate.yml)
+
 Manifestes Kubernetes gérés avec **Kustomize** pour déployer l'API `melko-dossiers-api` en environnement local (**kind**) et en production sur **AWS EKS**.
 
-Ce dépôt fait partie de la plateforme [`melko-energie-internship`](https://github.com/melko-energie-internship) :
+Ce dépôt fait partie de la plateforme [`melko-energie-internship`](https://github.com/melko-energie-internship) *(voir le [README global de l'organisation](https://github.com/melko-energie-internship))* :
 
 | Dépôt | Rôle | Lien |
 | :--- | :--- | :--- |
-| **`melko-dossiers-api`** | API FastAPI, tests `pytest`, `Dockerfile` non-root, CI/CD | [`melko-energie-internship/melko-dossiers-api`](https://github.com/melko-energie-internship/melko-dossiers-api) |
+| **`melko-dossiers-api`** | API FastAPI, console web `/`, tests `pytest`, `Dockerfile` non-root, CI/CD | [`melko-energie-internship/melko-dossiers-api`](https://github.com/melko-energie-internship/melko-dossiers-api) |
 | **`melko-k8s`** | Manifestes Kubernetes Kustomize (`base`, `kind`, `eks`) | *(ce dépôt)* |
-| **`melko-infra`** | Infrastructure AWS en Terraform (VPC, ECR, EKS, IAM OIDC) | [`melko-energie-internship/melko-infra`](https://github.com/melko-energie-internship/melko-infra) |
+| **`melko-infra`** | Infrastructure AWS en Terraform (VPC, ECR, EKS, IRSA, OIDC) | [`melko-energie-internship/melko-infra`](https://github.com/melko-energie-internship/melko-infra) |
+
+---
+
+## Architecture globale
+
+![Architecture Cloud, Kubernetes et DevSecOps — Melko Énergie](docs/architecture.png)
 
 ---
 
