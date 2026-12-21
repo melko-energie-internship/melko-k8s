@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: melko-dossiers-api
+  namespace: melko-api
+  labels:
+    app.kubernetes.io/name: melko-dossiers-api
+    app.kubernetes.io/component: api
+    app.kubernetes.io/part-of: melko-platform
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: melko-dossiers-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
+

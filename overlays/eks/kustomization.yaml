@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+  - hpa.yaml
+
+images:
+  - name: melko-dossiers-api
+    newName: 000000000000.dkr.ecr.eu-west-3.amazonaws.com/melko-dossiers-api
+    newTag: "1.0.0"
+
+replicas:
+  - name: melko-dossiers-api
+    count: 2
+
+patches:
+  - path: patch-deployment.yaml
+
