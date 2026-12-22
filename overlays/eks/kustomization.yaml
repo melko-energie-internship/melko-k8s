@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - ../../base
   - hpa.yaml
+  - ingress.yaml
 
 images:
   - name: melko-dossiers-api

@@ -99,28 +99,46 @@ kind delete cluster --name melko
 
 ---
 
-## Déploiement sur AWS EKS (`overlays/eks`)
+## Déploiement sur AWS EKS (`overlays/eks` + Ingress ALB via IRSA)
 
-L'infrastructure cible (cluster EKS et dépôt ECR) est provisionnée par [`melko-infra`](https://github.com/melko-energie-internship/melko-infra).
+L'infrastructure cible (cluster EKS, dépôt ECR et rôle IRSA `eks_alb_controller_irsa_role_arn`) est provisionnée par [`melko-infra`](https://github.com/melko-energie-internship/melko-infra).
+
+Contrairement au local (`kind` via `port-forward`), la production EKS expose l'API via un **AWS Application Load Balancer (ALB)** piloté par l'**AWS Load Balancer Controller** authentifié par **IRSA** :
 
 ```bash
 # 1. Configurer kubeconfig vers le cluster EKS
 aws eks update-kubeconfig --region eu-west-3 --name melko-eks-cluster
 
-# 2. Pointer vers l'image ECR réelle (remplacer <ACCOUNT_ID> et <TAG>)
+# 2. Installer AWS Load Balancer Controller avec le rôle IRSA (sans clé statique)
+helm repo add eks https://aws.github.io/eks-charts && helm repo update eks
+helm upgrade --install aws-load-balancer-controller eks/aws-load-balancer-controller \
+  -n kube-system \
+  --set clusterName=melko-eks-cluster \
+  --set region=eu-west-3 \
+  --set vpcId=<VPC_ID> \
+  --set serviceAccount.create=true \
+  --set serviceAccount.name=aws-load-balancer-controller \
+  --set 'serviceAccount.annotations.eks\.amazonaws\.com/role-arn=<ALB_IRSA_ROLE_ARN>'
+
+# 3. Pointer vers l'image ECR réelle (remplacer <ACCOUNT_ID> et <SHA_TAG>)
 cd overlays/eks
 kustomize edit set image \
-  melko-dossiers-api=<ACCOUNT_ID>.dkr.ecr.eu-west-3.amazonaws.com/melko-dossiers-api:<TAG>
+  melko-dossiers-api=<ACCOUNT_ID>.dkr.ecr.eu-west-3.amazonaws.com/melko-dossiers-api:<SHA_TAG>
 cd ../..
 
-# 3. Appliquer l'overlay production EKS (2 réplicas + HPA)
+# 4. Appliquer l'overlay production EKS (2 réplicas + HPA + Ingress ALB)
 kubectl apply -k overlays/eks
 
-# 4. Vérifier les pods, le service et l'autoscaling (HPA)
-kubectl -n melko-api get deployments,pods,svc,hpa
+# 5. Vérifier les pods, le service, le HPA et récupérer l'URL publique de l'ALB
+kubectl -n melko-api get deployments,pods,svc,hpa,ingress
 ```
 
-> **Note** : dans `overlays/eks/kustomization.yaml`, l'identifiant de compte `000000000000` sert d'adresse ECR syntaxiquement valide pour les contrôles CI (`kubeconform`, `trivy config`) et doit être remplacé par votre URL ECR issue de `terraform output ecr_repository_url` via `kustomize edit set image` (ou via GitOps).
+Nettoyage avant `terraform destroy` (important pour supprimer l'ALB et ses ENIs avant le VPC) :
+
+```bash
+kubectl delete -k overlays/eks
+helm uninstall aws-load-balancer-controller -n kube-system
+```
 
 ---
 
