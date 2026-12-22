@@ -133,6 +133,8 @@ kubectl apply -k overlays/eks
 kubectl -n melko-api get deployments,pods,svc,hpa,ingress
 ```
 
+![Pods et Ingress ALB sur Amazon EKS](https://raw.githubusercontent.com/melko-energie-internship/.github/main/assets/demo-eks-pods-ingress.png)
+
 Nettoyage avant `terraform destroy` (important pour supprimer l'ALB et ses ENIs avant le VPC) :
 
 ```bash
