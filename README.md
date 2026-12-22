@@ -16,7 +16,7 @@ Ce dépôt fait partie de la plateforme [`melko-energie-internship`](https://git
 
 ## Architecture globale
 
-![Architecture Cloud, Kubernetes et DevSecOps — Melko Énergie](docs/architecture.png)
+![Architecture Cloud, Kubernetes et DevSecOps — Melko Énergie](docs/melko-platform-architecture.png)
 
 ---
 
@@ -158,6 +158,6 @@ helm uninstall aws-load-balancer-controller -n kube-system
 - **GitOps continu avec ArgoCD** : synchronisation automatique du cluster EKS sur la branche `main` de `melko-k8s`, avec mise à jour automatique du tag d'image après chaque push ECR dans `melko-dossiers-api`.
 - **Base de données managée (Amazon RDS PostgreSQL)** : injection sécurisée de la chaîne de connexion via **External Secrets Operator** connecté à **AWS Secrets Manager** (et authentification IRSA / Pod Identity).
 - **Observabilité complète** : exposition d'un endpoint `/metrics` sur l'API, collecte via **Prometheus** (`ServiceMonitor`) et tableaux de bord **Grafana** (latence, taux d'erreur, saturation CPU/RAM).
-- **Exposition HTTP/TLS sécurisée** : ajout d'un `Ingress` piloté par **AWS Load Balancer Controller (ALB)** avec terminaison TLS gérée par **ACM** et règles **AWS WAF**.
+- **Exposition HTTPS/TLS sécurisée** : ajout d'un nom de domaine **Route53**, d'un certificat TLS géré par **ACM** (redirection `80 -> 443`) et de règles **AWS WAF** sur l'**AWS ALB** existant.
 - **Résilience réseau & disponibilité** : ajout d'une `NetworkPolicy` (isolation stricte du namespace `melko-api`) et d'un `PodDisruptionBudget` (`minAvailable: 1`) pour les maintenances de nœuds EKS.
 
