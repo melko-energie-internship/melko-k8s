@@ -31,7 +31,7 @@ melko-k8s/
 │   └── service.yaml           # ClusterIP (80 -> 8000)
 └── overlays/
     ├── kind/                  # Local : 1 réplica, tag 1.0.0, imagePullPolicy: IfNotPresent
-    └── eks/                   # Prod AWS : 2 réplicas, image ECR, topologySpread, HPA
+    └── eks/                   # Prod AWS : 2 réplicas, image ECR, topologySpread, HPA, Ingress ALB
 ```
 
 ---
