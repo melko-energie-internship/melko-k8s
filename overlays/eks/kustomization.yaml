@@ -7,8 +7,8 @@ resources:
 
 images:
   - name: melko-dossiers-api
-    newName: 000000000000.dkr.ecr.eu-west-3.amazonaws.com/melko-dossiers-api
-    newTag: "1.0.0"
+    newName: 240797212774.dkr.ecr.eu-west-3.amazonaws.com/melko-dossiers-api
+    newTag: "2c7e6410893401248b0c326b313effddf0ef1739"
 
 replicas:
   - name: melko-dossiers-api
